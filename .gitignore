@@ -1,0 +1,10 @@
+# macOS / OS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# Logs & local env
+*.log
+.env
+.env.*
