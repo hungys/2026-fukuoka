@@ -715,9 +715,14 @@
               <span class="time-period">${escapeHtml(item.period || "")}</span>
             </div>
             <div class="node-col"><span class="node-dot"></span></div>
-            <div class="item-card">
+            <div class="item-card ${isStamped ? "has-stamp" : ""}">
               ${hankoOverlayHtml}
               <div class="item-header">
+                <span class="mobile-time-chip">
+                  <span class="mobile-node-dot" aria-hidden="true"></span>
+                  <span class="mobile-time-main">${escapeHtml(item.time)}</span>
+                  ${item.period ? `<span class="mobile-time-period">${escapeHtml(item.period)}</span>` : ""}
+                </span>
                 <span class="cat-label ${cat.cls}">${cat.text}</span>
                 ${nowBadgeHtml}
                 ${badgesHtml}

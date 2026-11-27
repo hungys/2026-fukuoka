@@ -498,7 +498,13 @@ body.theme-night .hero-artwork {
    Main Content, Day Header, Weather Strip & Collapsible Route Map
    ========================================================================== */
 .main-content {
-  padding: 20px 20px 12px;
+  padding: 16px 14px 12px;
+}
+
+@media (min-width: 640px) {
+  .main-content {
+    padding: 20px 20px 12px;
+  }
 }
 
 .view-panel[hidden] {
@@ -1076,26 +1082,25 @@ body.theme-night .kyushu-map-img {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
 }
 
 .timeline::before {
   content: "";
   position: absolute;
-  top: 18px;
-  bottom: 18px;
-  left: 59px;
-  width: 1px;
+  top: 14px;
+  bottom: 14px;
+  left: 23px;
+  width: 1.5px;
   background: var(--line-strong);
-  opacity: 0.65;
+  opacity: 0.68;
+  z-index: 0;
 }
 
 .timeline-item {
   position: relative;
-  display: grid;
-  grid-template-columns: 50px 18px minmax(0, 1fr);
-  gap: 6px;
-  align-items: start;
+  z-index: 1;
+  display: block;
   animation: cardFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -1105,6 +1110,7 @@ body.theme-night .kyushu-map-img {
 }
 
 .time-col {
+  display: none;
   padding-top: 14px;
   text-align: right;
   padding-right: 2px;
@@ -1116,7 +1122,7 @@ body.theme-night .kyushu-map-img {
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--ink-primary);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .time-period {
@@ -1129,27 +1135,67 @@ body.theme-night .kyushu-map-img {
 }
 
 .node-col {
-  display: flex;
+  display: none;
   justify-content: center;
   padding-top: 17px;
   position: relative;
   z-index: 2;
 }
 
-.node-dot {
+.node-dot,
+.mobile-node-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--bg-washi);
   border: 2px solid var(--ink-secondary);
+  flex-shrink: 0;
 }
 
-.timeline-item[data-cat="sight"] .node-dot { border-color: var(--maple); background: var(--maple-soft); }
-.timeline-item[data-cat="food"] .node-dot { border-color: var(--gold); background: var(--gold-soft); }
-.timeline-item[data-cat="shop"] .node-dot { border-color: var(--olive); background: var(--olive-soft); }
+.mobile-node-dot {
+  width: 8px;
+  height: 8px;
+}
+
+.timeline-item[data-cat="sight"] .node-dot,
+.timeline-item[data-cat="sight"] .mobile-node-dot { border-color: var(--maple); background: var(--maple-soft); }
+.timeline-item[data-cat="food"] .node-dot,
+.timeline-item[data-cat="food"] .mobile-node-dot { border-color: var(--gold); background: var(--gold-soft); }
+.timeline-item[data-cat="shop"] .node-dot,
+.timeline-item[data-cat="shop"] .mobile-node-dot { border-color: var(--olive); background: var(--olive-soft); }
 .timeline-item[data-cat="flight"] .node-dot,
-.timeline-item[data-cat="transit"] .node-dot { border-color: var(--indigo); background: var(--indigo-soft); }
-.timeline-item[data-cat="hotel"] .node-dot { border-color: var(--ink-primary); background: var(--bg-subtle); }
+.timeline-item[data-cat="flight"] .mobile-node-dot,
+.timeline-item[data-cat="transit"] .node-dot,
+.timeline-item[data-cat="transit"] .mobile-node-dot { border-color: var(--indigo); background: var(--indigo-soft); }
+.timeline-item[data-cat="hotel"] .node-dot,
+.timeline-item[data-cat="hotel"] .mobile-node-dot { border-color: var(--ink-primary); background: var(--bg-subtle); }
+
+.mobile-time-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px 2px 6px;
+  border-radius: 999px;
+  background: var(--bg-washi);
+  border: 1px solid var(--line-strong);
+  line-height: 1.25;
+}
+
+.mobile-time-main {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: 0.02em;
+}
+
+.mobile-time-period {
+  font-family: var(--font-serif);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  padding-left: 5px;
+  border-left: 1px solid var(--line-hairline);
+}
 
 .timeline-item.is-now .item-card {
   border-color: var(--gold);
@@ -1161,9 +1207,46 @@ body.theme-night .kyushu-map-img {
   background: var(--bg-surface);
   border: 1px solid var(--line-hairline);
   border-radius: var(--radius-md);
-  padding: 14px 16px;
+  padding: 13px 14px 14px;
   box-shadow: var(--shadow-card);
   overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .timeline {
+    gap: 14px;
+  }
+
+  .timeline::before {
+    top: 18px;
+    bottom: 18px;
+    left: 73px;
+    width: 1px;
+    opacity: 0.65;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 64px 18px minmax(0, 1fr);
+    gap: 6px;
+    align-items: start;
+  }
+
+  .time-col {
+    display: block;
+  }
+
+  .node-col {
+    display: flex;
+  }
+
+  .mobile-time-chip {
+    display: none;
+  }
+
+  .item-card {
+    padding: 14px 16px;
+  }
 }
 
 /* Vermilion Stamped Hanko Overlay on Landmark Card */
@@ -1224,8 +1307,11 @@ body.theme-night .card-hanko-mark {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
-  padding-right: 44px;
+  gap: 6px 7px;
+}
+
+.item-card.has-stamp .item-header {
+  padding-right: 48px;
 }
 
 .cat-label {
@@ -2580,8 +2666,6 @@ body.theme-night .goshuin-slot.is-collected .goshuin-seal-circle {
   .rail-train-runner, .rail-train-svg, .mini-transit-train, .timeline-item { animation: none !important; }
 }
 
-@media (max-width: 400px) {
-  .timeline::before { left: 53px; }
-  .timeline-item { grid-template-columns: 44px 18px minmax(0, 1fr); }
+@media (max-width: 420px) {
   .inline-shop-grid { grid-template-columns: 1fr; }
 }
