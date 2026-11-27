@@ -10,6 +10,8 @@
 - `assets/illustrated-maps.js` — 免金鑰手繪風互動散策繪地圖引擎（`D1`–`D7` 向量繪地圖 ＋ 九州全覽水墨地圖，支援離線與夜間模式）
 - `assets/app.js` — 自動定位今日與倒數、手繪地圖互動預覽、旅の御朱印集章冊、日圓免稅試算器、指差し全螢幕溝通卡、飄落紅葉與列車動畫
 - `assets/cover-illustration.jpg` — 初冬鳥居・楓紅・高千穗峽水墨淡彩封面插畫
+- `assets/og-image.jpg` — 1200×630 Open Graph 社群分享預覽圖（支援 LINE、iMessage、Facebook、X）
+- `assets/favicon.svg` / `apple-touch-icon.png` / `site.webmanifest` — 日系圓相鳥居紅葉 App 圖示與 PWA 主畫面設定
 - `assets/kyushu-overview-map.jpg` — 九州初冬手繪風全覽水墨地圖
 - `assets/spots/` — 十處重要景點專屬日系水墨淡彩插畫
 - `fukuoka-kyushu-7days-mobile.pdf` — 手機螢幕直式滿版離線行程手冊 PDF（共 24 頁，含九州全覽繪圖、天氣穿搭、支付退稅、計程車與指差し日文、行前檢查與緊急聯絡）
