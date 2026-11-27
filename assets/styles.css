@@ -501,7 +501,7 @@ body.theme-night .hero-artwork {
   padding: 16px 14px 12px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .main-content {
     padding: 20px 20px 12px;
   }
@@ -1212,7 +1212,7 @@ body.theme-night .kyushu-map-img {
   overflow: hidden;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .timeline {
     gap: 14px;
   }
